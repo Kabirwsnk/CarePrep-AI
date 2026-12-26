@@ -95,8 +95,8 @@ const CarePlan = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">{t("actionPillTitle")} 💊</h1>
-          <p className="text-gray-600 mt-1">{t("actionPillDesc")}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{t("actionPillTitle")}</h1>
+          <p className="text-sm sm:text-base text-slate-500 mt-1">{t("actionPillDesc")}</p>
         </div>
         {activeMeds.length > 0 && (
           <button

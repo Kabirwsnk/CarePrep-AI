@@ -93,8 +93,8 @@ const Chat = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">{t("chatTitle")} 💬</h1>
-          <p className="text-gray-600 text-sm mt-1">{t("chatSubtitle")}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{t("chatTitle")}</h1>
+          <p className="text-slate-500 text-sm mt-1">{t("chatSubtitle")}</p>
         </div>
         <div className="inline-flex bg-white p-1 rounded-xl border border-gray-200 shadow-sm">
           <button

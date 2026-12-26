@@ -218,8 +218,8 @@ const UploadNotes = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">{t("uploadTitle")} 📸</h1>
-        <p className="text-gray-600 mt-1">{t("uploadSubtitle")}</p>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">{t("uploadTitle")}</h1>
+        <p className="text-sm sm:text-base text-slate-500 mt-1">{t("uploadSubtitle")}</p>
       </div>
 
       {error && <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm" role="alert">{error}</div>}

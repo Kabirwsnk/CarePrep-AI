@@ -3,7 +3,7 @@ import { I18nProvider } from "./i18n/I18nContext";
 import { AuthProvider } from "./hooks/AuthContext";
 import { ProfileProvider } from "./hooks/ProfileContext";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Navbar from "./components/Navbar";
+import AppShell from "./components/AppShell";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -16,8 +16,7 @@ import PublicShareView from "./pages/PublicShareView";
 
 const ProtectedLayout = ({ children }) => (
   <ProtectedRoute>
-    <Navbar />
-    <main>{children}</main>
+    <AppShell>{children}</AppShell>
   </ProtectedRoute>
 );
 
@@ -29,12 +28,10 @@ function App() {
           <Router>
             <div className="min-h-screen">
               <Routes>
-                {/* Public routes */}
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/share/:token" element={<PublicShareView />} />
 
-                {/* Protected patient-side routes */}
                 <Route path="/" element={<ProtectedLayout><Dashboard /></ProtectedLayout>} />
                 <Route path="/dashboard" element={<ProtectedLayout><Dashboard /></ProtectedLayout>} />
                 <Route path="/symptoms" element={<ProtectedLayout><Symptoms /></ProtectedLayout>} />

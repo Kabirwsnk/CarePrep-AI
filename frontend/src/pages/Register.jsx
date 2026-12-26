@@ -43,45 +43,49 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-medical-dark via-medical-blue to-medical-teal">
-      <div className="w-full max-w-md space-y-6">
-        <div className="flex justify-center gap-1">
-          {LANGUAGES.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              onClick={() => setLang(l.code)}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
-                lang === l.code ? "bg-white text-medical-dark" : "bg-white/15 text-white hover:bg-white/25"
-              }`}
-            >
-              {l.nativeName}
-            </button>
-          ))}
+    <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="w-full max-w-md space-y-5 animate-fade-in">
+        <div className="flex justify-center">
+          <div className="inline-flex bg-white border border-slate-200 p-1 rounded-full shadow-sm">
+            {LANGUAGES.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                onClick={() => setLang(l.code)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+                  lang === l.code ? "bg-teal-700 text-white" : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                {l.nativeName}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 backdrop-blur mb-3 border border-white/20">
-            <span className="text-white text-3xl font-bold">+</span>
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm mb-3">
+            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
           </div>
-          <h1 className="text-3xl font-bold text-white">
-            CarePrep<span className="text-medical-mint"> AI</span>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            CarePrep <span className="text-teal-700">AI</span>
           </h1>
-          <p className="text-white/80 text-sm mt-1">{t("tagline")}</p>
+          <p className="text-slate-500 text-sm mt-1">{t("tagline")}</p>
         </div>
 
-        <div className="glass rounded-3xl shadow-glass p-7">
-          <h2 className="text-2xl font-bold text-gray-800 mb-5">{t("registerTitle")}</h2>
+        <div className="card p-7 shadow-card-hover">
+          <h2 className="text-xl font-bold text-slate-900 mb-5">{t("registerTitle")}</h2>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm" role="alert">
+            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-sm" role="alert">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t("profileName")}</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">{t("profileName")}</label>
               <input
                 type="text"
                 value={name}
@@ -93,7 +97,7 @@ const Register = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t("email")}</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">{t("email")}</label>
               <input
                 type="email"
                 value={email}
@@ -106,7 +110,7 @@ const Register = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t("password")}</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">{t("password")}</label>
               <input
                 type="password"
                 value={password}
@@ -119,7 +123,7 @@ const Register = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{t("confirmPassword")}</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">{t("confirmPassword")}</label>
               <input
                 type="password"
                 value={confirmPassword}
@@ -132,14 +136,14 @@ const Register = () => {
             </div>
 
             <button type="submit" disabled={loading} className="btn-primary w-full flex items-center justify-center gap-2">
-              {loading && <div className="spinner !h-5 !w-5 !border-2" />}
+              {loading && <div className="spinner !h-4 !w-4 !border-2 !border-white/30 !border-t-white" />}
               <span>{loading ? t("loading") : t("createAccount")}</span>
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-gray-600">
+          <p className="mt-5 text-center text-sm text-slate-600">
             {t("haveAccount")}{" "}
-            <Link to="/login" className="text-medical-blue font-semibold hover:underline">
+            <Link to="/login" className="text-teal-700 font-semibold hover:underline">
               {t("signIn")}
             </Link>
           </p>

@@ -1,25 +1,25 @@
-import { Navigate } from 'react-router-dom';
-import { useAuth } from '../hooks/AuthContext';
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../hooks/AuthContext";
 
 const ProtectedRoute = ({ children }) => {
-    const { user, loading } = useAuth();
+  const { user, loading } = useAuth();
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-medical-light via-primary-100 to-medical-mint">
-                <div className="text-center">
-                    <div className="spinner mx-auto mb-4"></div>
-                    <p className="text-medical-blue font-medium">Loading...</p>
-                </div>
-            </div>
-        );
-    }
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="spinner" />
+          <p className="text-sm font-medium text-slate-500">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
-    if (!user) {
-        return <Navigate to="/login" replace />;
-    }
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
 
-    return children;
+  return children;
 };
 
 export default ProtectedRoute;
