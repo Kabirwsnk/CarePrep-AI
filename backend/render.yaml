@@ -1,0 +1,41 @@
+# Render.com deployment configuration for Node.js backend
+
+services:
+  - type: web
+    name: careprep-ai-backend
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: FRONTEND_URL
+        sync: false
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: STORAGE_MODE
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: medical-docs
+      - key: AI_SERVICE_URL
+        sync: false
+      - key: AI_SERVICE_SECRET
+        sync: false
+      - key: OPENFDA_API_KEY
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: false

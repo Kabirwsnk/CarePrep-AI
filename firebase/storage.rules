@@ -1,0 +1,31 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isAllowedMedicalFile() {
+      return request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && (
+          request.resource.contentType == 'application/pdf'
+          || request.resource.contentType == 'image/jpeg'
+          || request.resource.contentType == 'image/png'
+        );
+    }
+
+    // Profile-scoped uploaded prescriptions, visit notes, and lab reports
+    // PDF, JPEG, PNG only, <= 10 MB
+    match /users/{uid}/profiles/{profileId}/documents/{documentFile} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isAllowedMedicalFile();
+    }
+
+    // Deny all other paths by default (removes old wide-open /temp rule)
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

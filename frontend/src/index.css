@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #caf0f8 100%);
+  min-height: 100vh;
+}
+
+/* Accessibility mode for elderly users */
+html.simple-large {
+  font-size: 18px;
+}
+
+html.simple-large button,
+html.simple-large input,
+html.simple-large select,
+html.simple-large textarea {
+  min-height: 48px;
+}
+
+/* Glass morphism effects */
+.glass {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.glass-dark {
+  background: rgba(2, 62, 138, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+/* Buttons & inputs */
+.btn-primary {
+  @apply bg-gradient-to-r from-medical-blue to-medical-teal text-white font-semibold py-2.5 px-5 rounded-xl
+         shadow-soft hover:shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+         focus:outline-none focus:ring-2 focus:ring-medical-teal/50;
+}
+
+.btn-secondary {
+  @apply bg-white text-medical-blue font-semibold py-2.5 px-5 rounded-xl border-2 border-medical-blue/80
+         hover:bg-medical-light/60 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+         focus:outline-none focus:ring-2 focus:ring-medical-teal/40;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white font-semibold py-2.5 px-5 rounded-xl hover:bg-red-700
+         transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.card {
+  @apply glass rounded-2xl shadow-soft p-5 sm:p-6;
+}
+
+.card-interactive {
+  @apply card cursor-pointer hover:shadow-glass hover:-translate-y-0.5 transition-all duration-200;
+}
+
+.input-field {
+  @apply w-full px-4 py-2.5 rounded-xl border-2 border-gray-200 focus:border-medical-teal
+         focus:outline-none focus:ring-2 focus:ring-medical-teal/20 transition-all duration-200
+         bg-white/90 text-gray-800;
+}
+
+.disclaimer {
+  @apply bg-gradient-to-r from-amber-50 to-orange-50 border-l-4 border-accent-amber
+         p-4 rounded-r-xl text-sm text-gray-700;
+}
+
+.chat-bubble-user {
+  @apply bg-gradient-to-r from-medical-blue to-medical-teal text-white rounded-2xl rounded-br-md
+         p-4 max-w-[85%] ml-auto shadow-soft;
+}
+
+.chat-bubble-ai {
+  @apply bg-white text-gray-800 rounded-2xl rounded-bl-md p-4 max-w-[85%] mr-auto shadow-soft
+         border border-gray-100;
+}
+
+.severity-low { @apply bg-emerald-100 text-emerald-800 border-emerald-300; }
+.severity-medium { @apply bg-amber-100 text-amber-800 border-amber-300; }
+.severity-high { @apply bg-red-100 text-red-800 border-red-300; }
+
+.spinner {
+  @apply animate-spin rounded-full h-7 w-7 border-4 border-medical-light border-t-medical-blue;
+}
+
+/* Clean 1-page print styling for "Show My Doctor" Brief */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

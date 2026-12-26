@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // User root document
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Multi-profile subcollection (Self, Mom, Dad, etc.)
+      match /profiles/{profileId} {
+        allow read, write: if isOwner(uid);
+
+        // Profile-scoped health collections
+        match /symptoms/{symptomId} {
+          allow read, write: if isOwner(uid);
+        }
+
+        match /documents/{documentId} {
+          allow read, write: if isOwner(uid);
+        }
+
+        match /visitSummaries/{summaryId} {
+          allow read, write: if isOwner(uid);
+        }
+
+        match /medications/{medId} {
+          allow read, write: if isOwner(uid);
+        }
+
+        match /chatHistory/{msgId} {
+          allow read, write: if isOwner(uid);
+        }
+      }
+    }
+
+    // Share links are NEVER directly readable/writable by clients.
+    // Served strictly through backend Admin SDK with expiry & revocation checks.
+    match /shareLinks/{tokenHash} {
+      allow read, write: if false;
+    }
+
+    // OpenFDA/RxNorm API cache (backend Admin SDK only)
+    match /drugCache/{cacheKey} {
+      allow read, write: if false;
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
